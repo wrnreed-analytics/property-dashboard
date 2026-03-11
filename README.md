@@ -1,62 +1,39 @@
-# Property Dashboard 📊
+# Property Dashboard
 
-**Consumer-grade interactive property analysis dashboard.**
+![Vue 3](https://img.shields.io/badge/Vue-3.3+-4FC08D?logo=vue.js&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-4.3+-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.3+-06B6D4?logo=tailwindcss&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 
-Modern web UI for browsing properties, viewing valuations, comparing market trends, and understanding real estate investment metrics. Built with Vue 3 and powered by the Property API.
+Interactive property analysis dashboard for browsing listings, viewing 12-factor valuation scores, and comparing market trends. Powered by the [Property API](https://github.com/wrnreed-analytics/property-api) backend.
 
 ## Features
 
-- **Property Search** — Find properties with advanced filters (price, market, valuation score)
-- **Valuation Cards** — Visual breakdown of 12-factor scores with explanations
-- **Investment Metrics** — Cap rate, price vs comps, market momentum at a glance
-- **Market Intelligence** — Neighborhood trends, price history, inventory levels
-- **Deal Alerts** — Notifications when undervalued properties match your criteria
-- **Comparison Tool** — Side-by-side property analysis
-- **Responsive Design** — Mobile-first, works on phones/tablets/desktop
+- **Property Search** — Filter by market, price range, property type, and minimum valuation score
+- **Valuation Cards** — Visual breakdown of each property's 12-factor composite score
+- **Market Trends** — Price history and inventory charts by neighborhood
+- **Comparison View** — Side-by-side property analysis
+- **Responsive Layout** — Mobile-first design with Tailwind CSS
 
 ## Screenshots
 
-```
-Dashboard Home
-├── Search bar (location, price range, property type)
-├── Featured opportunities (top 5 deals today)
-├── Market snapshot (Portland, Seattle, Austin, Denver)
-└── Your saved properties
-
-Property Detail Page
-├── Property image & basics
-├── Valuation score (0-100 with explanation)
-├── 12-factor breakdown (visual cards)
-├── Price vs comparables
-├── Market trends (30-day, 90-day, YoY)
-├── Cap rate & investment metrics
-├── Days on market & seller motivation
-└── Similar properties in area
-```
-
-## Stack
-
-- **Frontend:** Vue 3, Vite
-- **Styling:** Tailwind CSS
-- **State:** Pinia
-- **HTTP:** Axios
-- **Charts:** Chart.js
-- **Maps:** Mapbox GL
-- **Deployment:** Vercel / Netlify
+> _Dashboard UI is under active development. Screenshots coming soon._
 
 ## Quick Start
 
 ```bash
-# Install
+git clone https://github.com/wrnreed-analytics/property-dashboard.git
+cd property-dashboard
 npm install
-
-# Dev server (hot reload)
 npm run dev
+```
 
-# Build
+Open `http://localhost:5173` in your browser.
+
+### Build for Production
+
+```bash
 npm run build
-
-# Production
 npm run preview
 ```
 
@@ -65,180 +42,67 @@ npm run preview
 ```
 property-dashboard/
 ├── src/
-│   ├── components/
-│   │   ├── SearchBar.vue
-│   │   ├── PropertyCard.vue
-│   │   ├── ValuationBreakdown.vue
-│   │   ├── MarketTrends.vue
-│   │   └── ComparisonTool.vue
-│   ├── pages/
-│   │   ├── Home.vue
-│   │   ├── Search.vue
-│   │   ├── Property.vue (detail page)
-│   │   ├── Market.vue (neighborhood insights)
-│   │   └── Alerts.vue (deal notifications)
-│   ├── stores/
-│   │   ├── properties.js (Pinia store)
-│   │   ├── markets.js
-│   │   └── user.js
-│   ├── api/
-│   │   └── client.js (Property API integration)
-│   ├── App.vue
-│   └── main.js
-├── public/
+│   ├── App.vue              # Root component with navigation and layout
+│   ├── main.js              # Vue app initialization
+│   └── style.css            # Global styles
 ├── package.json
 ├── vite.config.js
-└── tailwind.config.js
+├── tailwind.config.js
+└── LICENSE
 ```
 
-## API Integration
+## Tech Stack
 
-```javascript
-// src/api/client.js
-import axios from 'axios'
-
-const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1'
-})
-
-export async function scoreProperty(propertyId) {
-  return api.get(`/properties/${propertyId}/score`)
-}
-
-export async function searchProperties(filters) {
-  return api.get('/properties/search', { params: filters })
-}
-
-export async function getMarketTrends(market) {
-  return api.get(`/markets/${market}/trends`)
-}
-```
-
-## Key Components
-
-### SearchBar.vue
-Advanced search with filters:
-- Location (autocomplete)
-- Price range slider
-- Property type
-- Min valuation score
-- Sort options
-
-### PropertyCard.vue
-Compact property display:
-- Image (3 photos)
-- Address & price
-- Valuation score (color-coded)
-- Key metrics (beds, baths, sqft)
-- "Is this a good deal?" indicator
-
-### ValuationBreakdown.vue
-12-factor score visualization:
-- Radial chart (12 axes)
-- Color coding (red/yellow/green)
-- Explanations for each factor
-- "Why is this score?" tooltips
-
-### MarketTrends.vue
-Market intelligence:
-- Price history chart (30/90/365 days)
-- Median price trends
-- Inventory levels
-- Days on market trends
-- Appreciation forecast
-
-## Responsive Design
-
-```css
-/* Mobile first (< 640px) */
-.property-card {
-  grid-column: span 1;
-}
-
-/* Tablet (640px - 1024px) */
-@media (min-width: 640px) {
-  .property-card {
-    grid-column: span 2;
-  }
-}
-
-/* Desktop (> 1024px) */
-@media (min-width: 1024px) {
-  .property-card {
-    grid-column: span 3;
-  }
-}
-```
-
-## Performance
-
-- **Lighthouse Score:** 95+
-- **First Contentful Paint:** <1.5s
-- **Time to Interactive:** <3s
-- **Bundle Size:** 150KB gzipped (core)
-- **API latency:** <100ms (via Property API)
-
-## Deployment
-
-### Vercel (Recommended)
-
-```bash
-npm run build
-vercel deploy dist/
-```
-
-### Netlify
-
-```bash
-# netlify.toml
-[build]
-  command = "npm run build"
-  publish = "dist/"
-
-[dev]
-  command = "npm run dev"
-  port = 5173
-
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-```
-
-### Docker
-
-```bash
-docker build -t property-dashboard:latest .
-docker run -p 80:5173 property-dashboard:latest
-```
+- **Vue 3** (Composition API) — reactive UI framework
+- **Vite** — fast dev server and build tooling
+- **Tailwind CSS** — utility-first styling
+- **Pinia** — state management
+- **Axios** — HTTP client for API calls
+- **Chart.js** — data visualization
+- **Mapbox GL** — interactive property maps
 
 ## Environment Variables
 
+Create a `.env.local` file in the project root:
+
 ```bash
-# .env.local
-VITE_API_URL=https://api.property.wrenreed.com/api/v1
-VITE_MAPBOX_TOKEN=pk_xxx
-VITE_GA_ID=G_xxx
+VITE_API_URL=http://localhost:8000/api/v1
+VITE_MAPBOX_TOKEN=your_mapbox_token_here
 ```
 
 ## Testing
 
 ```bash
-# Unit tests
-npm run test
-
-# E2E (Cypress)
-npm run test:e2e
-
-# Coverage
-npm run coverage
+npm run test          # Unit tests (Vitest)
+npm run test:e2e      # End-to-end tests (Cypress)
 ```
+
+## Deployment
+
+Works with any static hosting provider:
+
+```bash
+# Vercel
+npm run build && vercel deploy dist/
+
+# Netlify
+npm run build  # publish directory: dist/
+```
+
+## Related Repos
+
+| Repo | Description |
+|------|-------------|
+| [property-api](https://github.com/wrnreed-analytics/property-api) | FastAPI backend this dashboard consumes |
+| [property-market-analyzer](https://github.com/wrnreed-analytics/property-market-analyzer) | Core scoring engine behind the API |
+| [property-ml-models](https://github.com/wrnreed-analytics/property-ml-models) | ML models for price prediction |
+| [property-valuation-dataset](https://github.com/wrnreed-analytics/property-valuation-dataset) | Sample property data for development |
 
 ## License
 
-MIT — Use for commercial platforms, SaaS, or custom implementations.
+MIT
 
 ---
 
-**Built by Wren Reed** | Real Estate Frontend Engineer  
-For partnerships: wrnreed@gmail.com
+**Wren Reed** — Data Analyst | Real Estate Intelligence | Python & SQL
+[wren.reed.analytics@proton.me](mailto:wren.reed.analytics@proton.me) | [LinkedIn](https://linkedin.com/in/wrenreedanalytics)
